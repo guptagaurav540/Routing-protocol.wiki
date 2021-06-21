@@ -1,6 +1,6 @@
 # Routing Protocol Based on switch processing delay and remaining bandwidth of links
-##How packet send from source node to destination node 
- #steps involve
+## How packet send from source node to destination node 
+#    steps involve
       1. Host sends a ARP request (who is the destination) For finding mac-address.
       2. When ARP reply comes host start sending data packet 
       3. When a switch get ARP request from host switch sends a fake ARP reply with fake mac-address.
