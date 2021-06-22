@@ -31,5 +31,11 @@ For calculating the matrix, we discover the topology of the network.
 When a host tries to send a TCP packet to the destination host first sends an ARP request message to switch. Switch reply with a fake ARP packet using a fake mac-address
 
 
+
 ### ARP Request
-When a packet reaches the destination switch. Switch check the IP mac table if mac address is not present in the table then switch broadcast arp request.
+When a packet reaches the destination switch. The controller checks the IP mac table if the mac-address is not present in the table then the Controller broadcasts the ARP request.
+
+
+### Packet Send from destination switch to destination host 
+When a data packet reaches the destination switch. The controller modifies the ethernet frame of the data packet and sends it to the destination host.
+
