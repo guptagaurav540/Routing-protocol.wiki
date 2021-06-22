@@ -30,8 +30,8 @@ For calculating the matrix, we discover the topology of the network.
 
 ## Fake ARP
 ### Fake ARP Reply
-When a host try to send a tcp packet to destination host first send ARP request message to switch. Switch reply with a fake ARP packet using a fake mac-address
+When a host tries to send a TCP packet to the destination host first sends an ARP request message to switch. Switch reply with a fake ARP packet using a fake mac-address
 
 
 ### ARP Request
-When a packet reaches the destination switch. Switch create check the IP mac table if mac address is not present in the table then switch broadcast arp request.
+When a packet reaches the destination switch. Switch check the IP mac table if mac address is not present in the table then switch broadcast arp request.
