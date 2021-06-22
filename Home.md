@@ -24,9 +24,7 @@ The remaining bandwidth can be calculated by monitoring the port status of the s
 ## Matrix calculation
 For calculating the matrix, we discover the topology of the network. 
 ### Distance between two adjacent switches if link exist=switch processing delay*100 + Consumed bandwidth
-  This matrix is used for finding the next node using the Dijkstra algorithm.
-
-### Calculation of distance matrix  
+  This matrix is used for finding the next node using the Dijkstra algorithm.  
 
 ## Fake ARP
 ### Fake ARP Reply
