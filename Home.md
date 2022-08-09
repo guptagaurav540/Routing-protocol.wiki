@@ -15,8 +15,6 @@
 #### Step-1: Flow-Add
 For calculating switch processing delay we use flow mod message. Firstly when the switch gets to connect to the controller we insert a dummy flow entry in the switch with some hard time out and we store insert-time in the database. When dummy flow removes from the switch we catch the dummy flow and insert remove-time in the database.
 The Flow mod message allows the controller (RYU) to easily modify the state of an OpenFlow switch. The Flow_Mod message begin with the defined standard OpenFlow header which contains the version of OpenFlow and type values which is followed by the FlowMod structure.
-***
-
 ##### Structure of Flow Mod
 ![image](https://user-images.githubusercontent.com/50625158/183589404-92535440-a2c1-4413-8cca-6f8c651816d7.png)
 
@@ -70,43 +68,41 @@ This matrix is used for finding the next node using the Dijkstra algorithm.
 We have taken an example topology as shown above to explain the flow of packet between the two host.
 As per the example one of the host will be acting as a SERVER and the other as a CLIENT
 Steps Involved:
-Step 1:
+#### Step 1:
 In the above example, the CLIENT IP :10.0.0.1 and the SERVER IP: 10.0.0.4. For connecting client to
 the server the host h1 will send ARP (Address Resolution Protocol) request having the destination set to
 IP Address: 10.0.0.4
-Step 2:
+#### Step 2:
 Then the Switch1 will reply Host1:10.0.0.1 with FAKE MAC Address impersonating itself as Host4
-Step 3:
+#### Step 3:
 After that Host1 will be sending a TCP packet to Switch1 (impersonating as Host4).After receiving the
 TCP packet Switch1 will be handling the packet.
-Step 4:
+#### Step 4:
 In this step the Switch1 will be finding the next hop and out_port using Dijkstra’s Algorithm by
 analyzing the topology (as shown in section 12.1).
-Step 5:
+#### Step 5:
 After that the Switch1 will be inserting a flow entry in the flow table of itself so that in future the next
 TCP packets referring to same destination can be transferred accordingly.
 Let’s assume the next hop is Switch2 then Switch1 will be sending the TCP packet to Switch2 without
 modifying the TCP packet further.
-Step 6:
+#### Step 6:
 In this step as the TCP packet reaches the Destination switch i.e. Switch4 and when the Switch4 tries to
 find the next hop and out port using Dijkstra’s Algorithm it will report that it’s the final destination.
 After reaching the final destination the TCP packet tries to find the Destination Host i.e. Host4. It will be
 done by searching the host_dictionary containing the information of all the host’s connected with that
 particular switch i.e. Switch4.
-If the entry is not present in the host_dictionary then the switch i.e.Switch4 will broadcast ARP request
+#### If the entry is not present in the host_dictionary then the switch i.e.Switch4 will broadcast ARP request
 with
 SOURCE = FAKE MAC Address
 DESTINATION = BROADCAST_MAC
-Step 7:
+#### Step 7:
 If host is connected with the Switch, ARP reply comes to switch and the host_dictionary gets modified.
-Step 8:
+#### Step 8:
 After the modification of the host_dictionary, we will modify the TCP_ethernet packet.
-Modification Done:
-SOURCE_MAC = FAKE_MAC Address
+Modification Done: 
+SOURCE_MAC = FAKE_MAC Address 
 DESTINATION_MAC = DESTINATION_HOST_MAC Address
-Also we insert a FLOW_MOD i.e. entry will be inserted in the Flow_Table accordingly and then the
-TCP packet will be forwarded to the out_port and the TCP packet reaches the destination i.e. Host4
-successfully. So, that’s how the client gets connected with the server
+Also we insert a FLOW_MOD i.e. entry will be inserted in the Flow_Table accordingly and then the TCP packet will be forwarded to the out_port and the TCP packet reaches the destination i.e. Host4 successfully. So, that’s how the client gets connected with the server
 ![image](https://user-images.githubusercontent.com/50625158/183594009-94065a18-96f1-4b1a-96f8-bf2188e3b1ed.png)
 
 
